@@ -1,0 +1,782 @@
+{
+ "teams": [
+  {
+   "id": 1,
+   "name": "Đội 1",
+   "members": [
+    {
+     "name": "Hoàng",
+     "tier": "S",
+     "gender": "M"
+    },
+    {
+     "name": "Linh",
+     "tier": "S",
+     "gender": "F"
+    },
+    {
+     "name": "Bảo",
+     "tier": "A",
+     "gender": "M"
+    },
+    {
+     "name": "Như",
+     "tier": "A",
+     "gender": "F"
+    },
+    {
+     "name": "Hiếu",
+     "tier": "B",
+     "gender": "M"
+    },
+    {
+     "name": "Hương",
+     "tier": "B",
+     "gender": "F"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Đội 2",
+   "members": [
+    {
+     "name": "Dương",
+     "tier": "S",
+     "gender": "M"
+    },
+    {
+     "name": "Ánh",
+     "tier": "S",
+     "gender": "F"
+    },
+    {
+     "name": "Tường",
+     "tier": "A",
+     "gender": "M"
+    },
+    {
+     "name": "Trâm",
+     "tier": "A",
+     "gender": "F"
+    },
+    {
+     "name": "Hòa",
+     "tier": "B",
+     "gender": "M"
+    },
+    {
+     "name": "Minh",
+     "tier": "B",
+     "gender": "F"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Đội 3",
+   "members": [
+    {
+     "name": "Phi",
+     "tier": "S",
+     "gender": "M"
+    },
+    {
+     "name": "Mẫn",
+     "tier": "S",
+     "gender": "F"
+    },
+    {
+     "name": "Khoa",
+     "tier": "A",
+     "gender": "M"
+    },
+    {
+     "name": "Quỳnh",
+     "tier": "A",
+     "gender": "F"
+    },
+    {
+     "name": "Trường",
+     "tier": "B",
+     "gender": "M"
+    },
+    {
+     "name": "Hiền",
+     "tier": "B",
+     "gender": "F"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Đội 4",
+   "members": [
+    {
+     "name": "Nam",
+     "tier": "S",
+     "gender": "M"
+    },
+    {
+     "name": "Nương",
+     "tier": "S",
+     "gender": "F"
+    },
+    {
+     "name": "Duy",
+     "tier": "A",
+     "gender": "M"
+    },
+    {
+     "name": "Nhi",
+     "tier": "A",
+     "gender": "F"
+    },
+    {
+     "name": "T.Dương",
+     "tier": "B",
+     "gender": "M"
+    },
+    {
+     "name": "Thúy",
+     "tier": "B",
+     "gender": "F"
+    }
+   ]
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "r1",
+   "round": 1,
+   "teamA": 1,
+   "teamB": 2,
+   "contents": [
+    {
+     "type": "women",
+     "court": "Sân 7",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "Linh",
+       "Như"
+      ],
+      "b": [
+       "Minh",
+       "Ánh"
+      ]
+     }
+    },
+    {
+     "type": "men",
+     "court": "Sân 8",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "mixed",
+     "court": "Sân 9",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "round": 2,
+   "teamA": 3,
+   "teamB": 4,
+   "contents": [
+    {
+     "type": "women",
+     "court": "Sân 7",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "men",
+     "court": "Sân 8",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "mixed",
+     "court": "Sân 9",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "round": 3,
+   "teamA": 1,
+   "teamB": 3,
+   "contents": [
+    {
+     "type": "women",
+     "court": "Sân 7",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "men",
+     "court": "Sân 8",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "mixed",
+     "court": "Sân 9",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "round": 4,
+   "teamA": 2,
+   "teamB": 4,
+   "contents": [
+    {
+     "type": "women",
+     "court": "Sân 7",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "men",
+     "court": "Sân 8",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "mixed",
+     "court": "Sân 9",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "round": 5,
+   "teamA": 1,
+   "teamB": 4,
+   "contents": [
+    {
+     "type": "women",
+     "court": "Sân 7",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "men",
+     "court": "Sân 8",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "mixed",
+     "court": "Sân 9",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "round": 6,
+   "teamA": 2,
+   "teamB": 3,
+   "contents": [
+    {
+     "type": "women",
+     "court": "Sân 7",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "men",
+     "court": "Sân 8",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "mixed",
+     "court": "Sân 9",
+     "scores": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "status": "pending",
+     "players": {
+      "a": [
+       "",
+       ""
+      ],
+      "b": [
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "contents": [
+   {
+    "type": "women",
+    "court": "",
+    "scores": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "status": "pending"
+   },
+   {
+    "type": "men",
+    "court": "",
+    "scores": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "status": "pending"
+   },
+   {
+    "type": "mixed",
+    "court": "",
+    "scores": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "status": "pending"
+   }
+  ]
+ },
+ "publishedAt": "2026-12-19T15:21:34.641Z"
+}
