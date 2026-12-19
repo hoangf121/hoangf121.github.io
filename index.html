@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10271f">
+<title>CLL Team · Kết quả giải đấu</title>
+<style>
+:root{--forest:#10271f;--forest2:#193b2e;--court:#287b50;--lime:#c7f443;--orange:#ff873f;--cream:#f0f2e7;--paper:#fff;--ink:#14251f;--muted:#68736d;--line:#e3e9df;--blue:#e0eafe;--pink:#fce0ea;--shadow:0 8px 26px #18332612}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Be Vietnam Pro",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:18px 22px 42px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--forest);color:#fff;border-radius:20px;padding:20px 24px;box-shadow:var(--shadow)}
+.brand small{display:block;color:var(--lime);font-weight:800;letter-spacing:.18em;font-size:11px}.brand h1{font-size:clamp(22px,3vw,34px);margin:5px 0 0;letter-spacing:-.04em}
+.live{display:flex;align-items:center;gap:8px;font-size:12px;color:#c5d5cb;text-align:right}.dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #c7f44333;flex:none}.dot.err{background:var(--orange);box-shadow:0 0 0 4px #ff873f33}
+.btn{border:0;border-radius:11px;padding:9px 13px;font-weight:750;background:#ffffff18;color:#fff;border:1px solid #ffffff35}
+.tabs{display:flex;gap:7px;overflow:auto;padding:16px 0 12px;position:sticky;top:0;background:var(--cream);z-index:5}
+.tab{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#fff;color:#536058;padding:10px 15px;font-weight:750}.tab.active{background:var(--forest);color:var(--lime);border-color:var(--forest)}
+main{min-height:55vh}.page{display:none}.page.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:16px 0}.eyebrow{color:#4e7b32;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.section-head h2{font-size:clamp(23px,3vw,34px);margin:5px 0 0;letter-spacing:-.04em}
+.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1.2fr .8fr}
+.stat,.card{background:var(--paper);border:1px solid #e9eee6;border-radius:17px;padding:18px;box-shadow:var(--shadow)}
+.stat{border-top:5px solid var(--lime)}.stat:nth-child(2){border-top-color:var(--orange)}.stat:nth-child(3){border-top-color:#a9c8bd}.stat:nth-child(4){border-top-color:#4387e8}.stat strong{display:block;font-size:32px;line-height:1.1}.stat span{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.card h3{margin:4px 0 12px}
+.match-list{display:grid;gap:12px}.round-card{background:#fff;border-radius:16px;padding:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.round-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.round-head h3{margin:0;font-size:17px}
+.badge{font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;background:#edf3e9;color:#41632f;white-space:nowrap}.badge.done{background:#e1f5e8;color:#17653a}.badge.live{background:#fff1e4;color:#a4500f}.badge.wait{background:#eef0ed;color:#6b746f}
+.content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.content{background:#f7f9f5;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.content-top{display:flex;justify-content:space-between;align-items:center;gap:6px}.content-top label{font-size:12px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.04em}
+.side{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.side .who{font-size:13px;line-height:1.3}.side .who b{display:block}.side .who span{color:var(--muted);font-size:12px}
+.side .g{display:flex;gap:5px}.side .g i{font-style:normal;min-width:28px;text-align:center;font-weight:850;font-size:15px;background:#fff;border-radius:7px;padding:3px 4px;color:#8a948e}.side .g i.w{color:var(--forest);background:var(--lime)}
+.side.win .who b::after{content:" ✓";color:var(--court)}
+.content small{color:var(--muted)}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:#f5f8f1;color:#59665e;font-size:11px;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border-bottom:0}
+.rank{font-weight:950;font-size:18px}tr.top td{background:#f4f9e8}
+.notice{border-left:5px solid var(--orange);background:#fff3e8;padding:13px 15px;border-radius:10px;line-height:1.5}
+.champion{background:var(--forest);color:#fff;border-radius:17px;padding:20px}.champion h3{color:var(--lime);margin:0 0 10px}.champion .big{font-size:28px;font-weight:950}
+.podium p{margin:10px 0;font-size:15px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.footer{text-align:center;color:#849087;font-size:11px;padding:28px 0 5px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.content-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.app{padding:10px 11px 28px}.topbar{padding:16px;border-radius:15px;align-items:flex-start;flex-direction:column}.live{text-align:left}.tab{padding:9px 12px;font-size:12px}.stat{padding:13px}.stat strong{font-size:27px}.stat span{font-size:11px}.section-head{align-items:start;flex-direction:column}.round-head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><small>CLL TEAM · TOURNAMENT</small><h1>KẾT QUẢ GIẢI ĐẤU</h1></div>
+  <div class="live"><span class="dot" id="liveDot"></span><span id="liveText">Đang tải dữ liệu…</span><button class="btn" onclick="refresh()">↻</button></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-page="overview">Tổng quan</button>
+  <button class="tab" data-page="schedule">Lịch thi đấu</button>
+  <button class="tab" data-page="ranking">Xếp hạng</button>
+  <button class="tab" data-page="finals">Chung kết</button>
+</nav>
+<main>
+<section class="page active" id="overview">
+  <div class="section-head"><div><div class="eyebrow">Tournament dashboard</div><h2>TỔNG QUAN GIẢI ĐẤU</h2></div><span class="badge" id="statusBadge">Sẵn sàng</span></div>
+  <div class="grid stats" id="stats"></div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><div class="eyebrow">Current standings</div><h3>BXH TẠM THỜI</h3><div id="miniRanking"></div></div>
+    <div class="card"><div class="eyebrow">Tournament progress</div><h3>TIẾN ĐỘ THI ĐẤU</h3><div id="progress"></div><div class="notice" style="margin-top:15px"><b>Lưu ý:</b> Mỗi cặp đội có 3 nội dung độc lập. Bảng xếp hạng tính số nội dung thắng, không cộng thành một kết quả thắng/thua chung của cặp đội.</div></div>
+  </div>
+</section>
+<section class="page" id="schedule">
+  <div class="section-head"><div><div class="eyebrow">Round robin</div><h2>LỊCH THI ĐẤU & KẾT QUẢ</h2></div></div>
+  <div class="notice">Mỗi lượt gồm 3 nội dung: đôi nữ, đôi nam và đôi nam nữ. Vòng loại BO3, game 15 điểm (14–14 thì chạm 21 trước).</div>
+  <div class="match-list" id="roundList" style="margin-top:14px"></div>
+</section>
+<section class="page" id="ranking">
+  <div class="section-head"><div><div class="eyebrow">Live standings</div><h2>BẢNG XẾP HẠNG VÒNG LOẠI</h2></div><span class="badge">Tự động cập nhật</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Đội</th><th>Nội dung thắng</th><th>Thắng</th><th>Thua</th><th>Hiệu số game</th><th>Hiệu số điểm</th><th>Đối đầu</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+  <p class="muted small">Tiêu chí xét lần lượt: (1) số nội dung thắng; (2) hiệu số game; (3) hiệu số điểm; (4) kết quả đối đầu trực tiếp. Hai đội dẫn đầu vào chung kết.</p>
+</section>
+<section class="page" id="finals">
+  <div class="section-head"><div><div class="eyebrow">Championship round</div><h2>VÒNG CHUNG KẾT</h2></div><span class="badge">Hạng 1 vs Hạng 2</span></div>
+  <div class="grid two">
+    <div class="champion"><h3>CHUNG KẾT · TRANH NHẤT – NHÌ</h3><div id="finalPair" class="big">Hạng 1 gặp Hạng 2</div><p class="small" style="color:#c5d5cb">Thi đấu đủ 3 nội dung: đôi nữ, đôi nam, đôi nam nữ. Mỗi nội dung BO3, game 21 điểm (20–20 thì chạm 31 trước).</p></div>
+    <div class="card podium"><div class="eyebrow">Podium</div><h3>KẾT QUẢ CHUNG CUỘC</h3><div id="podium"></div></div>
+  </div>
+  <div class="content-grid" id="finalScores" style="margin-top:14px"></div>
+  <div class="notice" style="margin-top:14px">Hạng 3 và hạng 4 đồng hạng ba, không thi đấu trận tranh hạng. Đội thắng nhiều nội dung hơn ở chung kết là nhà vô địch.</div>
+</section>
+</main>
+<div class="footer">CLL TEAM · Trang chỉ xem · Tự làm mới mỗi 30 giây</div>
+</div>
+<script>
+const DATA_URL="data.json", REFRESH_MS=30000;
+const types=[{id:"women",name:"Đôi nữ"},{id:"men",name:"Đôi nam"},{id:"mixed",name:"Đôi nam nữ"}];
+function blank(){return types.map(t=>({type:t.id,court:"",scores:[[0,0],[0,0],[0,0]]}));}
+// Dữ liệu mặc định khi chưa có data.json
+let state={teams:[1,2,3,4].map(i=>({id:i,name:"Đội "+i,members:[]})),fixtures:[[1,2],[3,4],[1,3],[2,4],[1,4],[2,3]].map((p,i)=>({id:"r"+(i+1),round:i+1,teamA:p[0],teamB:p[1],contents:blank()})),final:{contents:blank()}};
+let lastJson="";
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function team(id){return state.teams.find(t=>t.id==id)||{name:"Đội "+id,members:[]};}
+function contentName(id){return types.find(t=>t.id===id)?.name||id;}
+function gameWinner(a,b,final=false){a=+a||0;b=+b||0;let target=final?21:15,cap=final?31:21;if(a===b)return 0;if(Math.max(a,b)<target)return 0;let hi=Math.max(a,b),lo=Math.min(a,b);if(lo<target-1)return hi>=target?(a>b?1:2):0;return hi>=cap?(a>b?1:2):0;}
+function winner(c,final=false){let a=0,b=0;for(const [x,y] of c.scores){let w=gameWinner(x,y,final);if(w===1)a++;if(w===2)b++;}return a>=2?1:b>=2?2:0;}
+function started(c){return c.scores.some(g=>(+g[0])||(+g[1]));}
+function statusBadge(c,final=false){return winner(c,final)?'<span class="badge done">Hoàn thành</span>':started(c)?'<span class="badge live">Đang đấu</span>':'<span class="badge wait">Chưa đấu</span>';}
+function rankingData(){
+ let rows=state.teams.map(t=>({id:t.id,name:t.name,w:0,l:0,gw:0,gl:0,pf:0,pa:0,head:{}}));
+ state.fixtures.forEach(f=>f.contents.forEach(c=>{
+  let a=rows.find(x=>x.id===f.teamA),b=rows.find(x=>x.id===f.teamB);if(!a||!b)return;
+  c.scores.forEach(([x,y])=>{a.pf+=+x||0;a.pa+=+y||0;b.pf+=+y||0;b.pa+=+x||0;let gw=gameWinner(x,y,false);if(gw===1){a.gw++;b.gl++;}else if(gw===2){b.gw++;a.gl++;}});
+  let w=winner(c);if(w===1){a.w++;b.l++;a.head[b.id]=(a.head[b.id]||0)+1;}else if(w===2){b.w++;a.l++;b.head[a.id]=(b.head[a.id]||0)+1;}
+ }));
+ rows.sort((a,b)=>(b.w-a.w)||((b.gw-b.gl)-(a.gw-a.gl))||((b.pf-b.pa)-(a.pf-a.pa))||((b.head[a.id]||0)-(a.head[b.id]||0))||a.id-b.id);
+ return rows;
+}
+function sideRow(name,players,c,side,final){
+ let w=winner(c,final),played=c.scores.filter(g=>(+g[0])||(+g[1]));
+ let games=played.map(g=>{let gw=gameWinner(g[0],g[1],final);return `<i class="${gw===side?"w":""}">${+g[side-1]||0}</i>`;}).join("");
+ let ps=(players||[]).filter(Boolean).join(" / ");
+ return `<div class="side ${w===side?"win":""}"><div class="who"><b>${esc(name)}</b>${ps?`<span>${esc(ps)}</span>`:""}</div><div class="g">${games||'<i>–</i>'}</div></div>`;
+}
+function contentCard(c,nameA,nameB,final=false){
+ return `<div class="content"><div class="content-top"><label>${contentName(c.type)}</label>${statusBadge(c,final)}</div>${sideRow(nameA,c.players?.a,c,1,final)}${sideRow(nameB,c.players?.b,c,2,final)}<small>${c.court?esc(c.court):"Chưa gán sân"}</small></div>`;
+}
+function render(){
+ let all=state.fixtures.flatMap(f=>f.contents),done=all.filter(c=>winner(c)).length,r=rankingData();
+ document.getElementById("stats").innerHTML=[[state.teams.length,"Đội thi đấu"],[state.teams.reduce((s,t)=>s+(t.members||[]).length,0),"Vận động viên"],[state.fixtures.length,"Lượt / cặp đội"],[done+"/"+all.length,"Nội dung hoàn tất"]].map(x=>`<div class="stat"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");
+ document.getElementById("statusBadge").textContent=all.length&&done===all.length?"Vòng loại hoàn thành":done?"Đang diễn ra":"Sẵn sàng";
+ let pct=all.length?Math.round(done/all.length*100):0;
+ document.getElementById("progress").innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:800"><span>${done}/${all.length} nội dung</span><span>${pct}%</span></div><div style="height:12px;background:#e9eee6;border-radius:20px;overflow:hidden;margin-top:9px"><div style="height:100%;width:${pct}%;background:var(--lime);border-radius:20px"></div></div>`;
+ document.getElementById("miniRanking").innerHTML=`<table style="min-width:0"><tbody>${r.map((x,i)=>`<tr class="${i<2?"top":""}"><td class="rank">${i+1}</td><td><b>${esc(x.name)}</b></td><td style="text-align:right">${x.w} nội dung thắng</td></tr>`).join("")}</tbody></table>`;
+ document.getElementById("roundList").innerHTML=[...state.fixtures].sort((a,b)=>a.round-b.round).map(f=>{let A=team(f.teamA).name,B=team(f.teamB).name,n=f.contents.filter(c=>winner(c)).length;return `<div class="round-card"><div class="round-head"><h3>LƯỢT ${String(f.round).padStart(2,"0")} · ${esc(A)} vs ${esc(B)}</h3><span class="badge ${n===3?"done":""}">${n}/3 hoàn tất</span></div><div class="content-grid">${f.contents.map(c=>contentCard(c,A,B)).join("")}</div></div>`;}).join("")||'<div class="empty">Chưa có lịch thi đấu.</div>';
+ document.getElementById("rankingBody").innerHTML=r.map((x,i)=>`<tr class="${i<2?"top":""}"><td class="rank">${i+1}</td><td><b>${esc(x.name)}</b></td><td><b>${x.w}</b></td><td>${x.w}</td><td>${x.l}</td><td>${x.gw-x.gl>0?"+":""}${x.gw-x.gl}</td><td>${x.pf-x.pa>0?"+":""}${x.pf-x.pa}</td><td>${Object.values(x.head).reduce((a,b)=>a+b,0)}</td></tr>`).join("");
+ let f1=r[0],f2=r[1];
+ document.getElementById("finalPair").textContent=f1&&f2?`${f1.name}  vs  ${f2.name}`:"Chưa đủ đội";
+ let a=0,b=0;state.final.contents.forEach(c=>{let w=winner(c,true);if(w===1)a++;if(w===2)b++;});
+ let decided=a>=2||b>=2||(state.final.contents.every(c=>winner(c,true))&&a!==b);
+ let champ=decided?(a>b?f1:f2):null,runner=decided?(a>b?f2:f1):null;
+ document.getElementById("podium").innerHTML=`<p>🥇 <b>Vô địch:</b> ${champ?esc(champ.name):"Chưa xác định"}</p><p>🥈 <b>Á quân:</b> ${runner?esc(runner.name):"Chưa xác định"}</p><p>🥉 <b>Đồng hạng ba:</b> ${done===all.length&&all.length?r.slice(2).map(x=>esc(x.name)).join(" & "):"Chưa xác định"}</p><p class="muted small">Tỉ số chung kết: ${a} – ${b} nội dung.</p>`;
+ document.getElementById("finalScores").innerHTML=state.final.contents.map(c=>contentCard(c,f1?.name||"Hạng 1",f2?.name||"Hạng 2",true)).join("");
+}
+function setLive(ok,text){document.getElementById("liveDot").className="dot"+(ok?"":" err");document.getElementById("liveText").textContent=text;}
+async function refresh(){
+ try{
+  let res=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+  if(res.status===404){render();setLive(true,"Chưa có kết quả nào được đăng");return;}
+  if(!res.ok)throw Error(res.status);
+  let txt=await res.text(),x=JSON.parse(txt);
+  if(!x.teams||!x.fixtures)throw Error("bad data");
+  if(!x.final)x.final={contents:blank()};
+  if(txt!==lastJson){lastJson=txt;state=x;render();}
+  let t=x.publishedAt?new Date(x.publishedAt):null;
+  setLive(true,"Cập nhật"+(t?" lúc "+t.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+t.toLocaleDateString("vi-VN"):""));
+ }catch(e){setLive(false,"Không tải được dữ liệu mới, đang thử lại…");}
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.page).classList.add("active");}));
+render();refresh();setInterval(refresh,REFRESH_MS);
+</script>
+</body></html>
