@@ -53,8 +53,8 @@
 </section>
 <section class="page" id="ranking">
   <div class="section-head"><div><div class="eyebrow">Live standings</div><h2>BẢNG XẾP HẠNG VÒNG LOẠI</h2></div><span class="badge">Tự động cập nhật</span></div>
-  <div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Đội</th><th>Nội dung thắng</th><th>Thắng</th><th>Thua</th><th>Hiệu số game</th><th>Hiệu số điểm</th><th>Đối đầu</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
-  <p class="muted small">Tiêu chí xét lần lượt: (1) số nội dung thắng; (2) hiệu số game; (3) hiệu số điểm; (4) kết quả đối đầu trực tiếp giữa các đội bằng điểm.</p>
+  <div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Đội</th><th>Nội dung thắng</th><th>Set thắng</th><th>Set thua</th><th>Hiệu số set</th><th>Hiệu số điểm</th><th>Đối đầu</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+  <p class="muted small">Tiêu chí xét lần lượt: (1) số nội dung thắng; (2) hiệu số set (set thắng − set thua); (3) hiệu số điểm; (4) kết quả đối đầu trực tiếp giữa các đội bằng điểm.</p>
 </section>
 <section class="page" id="finals">
   <div class="section-head"><div><div class="eyebrow">Championship round</div><h2>VÒNG CHUNG KẾT</h2></div><span class="badge">Hạng 1 vs Hạng 2</span></div>
@@ -171,7 +171,7 @@ function renderSchedule(){
  document.getElementById("roundList").innerHTML=state.fixtures.map(f=>`<div class="round-card"><div class="round-head"><h3>LƯỢT ${String(f.round).padStart(2,"0")} · ${team(f.teamA).name} vs ${team(f.teamB).name}</h3><span class="badge">${f.contents.filter(completed).length}/3 hoàn tất</span></div><div class="content-grid">${f.contents.map(c=>`<div class="content"><div><label>${contentName(c.type)}</label><div class="scoreline">${c.scores.map(g=>g.join("–")).join(" · ")}</div><small>${c.court?esc(c.court):"Chưa gán sân"} · ${statusText(c)}</small>${c.players?`<div class="small muted">${esc((c.players.a||[]).filter(Boolean).join(" / "))} vs ${esc((c.players.b||[]).filter(Boolean).join(" / "))}</div>`:""}</div><button class="btn light" onclick="editScore('${f.id}','${c.type}')">Ghi điểm</button></div>`).join("")}</div><div class="actions"><button class="btn light" onclick="editFixture('${f.id}')">Sửa cặp / lượt</button><button class="btn danger" onclick="deleteFixture('${f.id}')">Xóa cặp đấu</button></div></div>`).join("")||'<div class="empty">Chưa có lịch thi đấu.</div>';
 }
 function renderRanking(){
- let r=rankingData();document.getElementById("rankingBody").innerHTML=r.map((x,i)=>`<tr class="${x.id===4?"you":""}"><td class="rank">${i+1}</td><td><b>${esc(x.name)}</b></td><td><b>${x.w}</b></td><td>${x.w}</td><td>${x.l}</td><td>${x.gw-x.gl>0?"+":""}${x.gw-x.gl}</td><td>${x.pf-x.pa>0?"+":""}${x.pf-x.pa}</td><td>${Object.values(x.head).reduce((a,b)=>a+b,0)}</td></tr>`).join("");
+ let r=rankingData();document.getElementById("rankingBody").innerHTML=r.map((x,i)=>`<tr class="${x.id===4?"you":""}"><td class="rank">${i+1}</td><td><b>${esc(x.name)}</b></td><td><b>${x.w}</b></td><td>${x.gw}</td><td>${x.gl}</td><td>${x.gw-x.gl>0?"+":""}${x.gw-x.gl}</td><td>${x.pf-x.pa>0?"+":""}${x.pf-x.pa}</td><td>${Object.values(x.head).reduce((a,b)=>a+b,0)}</td></tr>`).join("");
 }
 function renderFinals(){
  let r=rankingData();document.getElementById("finalPair").textContent=r.length>=2?`${r[0].name}  vs  ${r[1].name}`:"Chưa đủ đội";

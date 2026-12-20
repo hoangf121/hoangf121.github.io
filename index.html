@@ -71,8 +71,8 @@ table{border-collapse:collapse;width:100%;min-width:620px}th,td{padding:12px 13p
 </section>
 <section class="page" id="ranking">
   <div class="section-head"><div><div class="eyebrow">Live standings</div><h2>BẢNG XẾP HẠNG VÒNG LOẠI</h2></div><span class="badge">Tự động cập nhật</span></div>
-  <div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Đội</th><th>Nội dung thắng</th><th>Thắng</th><th>Thua</th><th>Hiệu số game</th><th>Hiệu số điểm</th><th>Đối đầu</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
-  <p class="muted small">Tiêu chí xét lần lượt: (1) số nội dung thắng; (2) hiệu số game; (3) hiệu số điểm; (4) kết quả đối đầu trực tiếp. Hai đội dẫn đầu vào chung kết.</p>
+  <div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Đội</th><th>Nội dung thắng</th><th>Set thắng</th><th>Set thua</th><th>Hiệu số set</th><th>Hiệu số điểm</th><th>Đối đầu</th></tr></thead><tbody id="rankingBody"></tbody></table></div>
+  <p class="muted small">Tiêu chí xét lần lượt: (1) số nội dung thắng; (2) hiệu số set (set thắng − set thua); (3) hiệu số điểm; (4) kết quả đối đầu trực tiếp. Hai đội dẫn đầu vào chung kết.</p>
 </section>
 <section class="page" id="finals">
   <div class="section-head"><div><div class="eyebrow">Championship round</div><h2>VÒNG CHUNG KẾT</h2></div><span class="badge">Hạng 1 vs Hạng 2</span></div>
@@ -128,7 +128,7 @@ function render(){
  document.getElementById("progress").innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:800"><span>${done}/${all.length} nội dung</span><span>${pct}%</span></div><div style="height:12px;background:#e9eee6;border-radius:20px;overflow:hidden;margin-top:9px"><div style="height:100%;width:${pct}%;background:var(--lime);border-radius:20px"></div></div>`;
  document.getElementById("miniRanking").innerHTML=`<table style="min-width:0"><tbody>${r.map((x,i)=>`<tr class="${i<2?"top":""}"><td class="rank">${i+1}</td><td><b>${esc(x.name)}</b></td><td style="text-align:right">${x.w} nội dung thắng</td></tr>`).join("")}</tbody></table>`;
  document.getElementById("roundList").innerHTML=[...state.fixtures].sort((a,b)=>a.round-b.round).map(f=>{let A=team(f.teamA).name,B=team(f.teamB).name,n=f.contents.filter(c=>winner(c)).length;return `<div class="round-card"><div class="round-head"><h3>LƯỢT ${String(f.round).padStart(2,"0")} · ${esc(A)} vs ${esc(B)}</h3><span class="badge ${n===3?"done":""}">${n}/3 hoàn tất</span></div><div class="content-grid">${f.contents.map(c=>contentCard(c,A,B)).join("")}</div></div>`;}).join("")||'<div class="empty">Chưa có lịch thi đấu.</div>';
- document.getElementById("rankingBody").innerHTML=r.map((x,i)=>`<tr class="${i<2?"top":""}"><td class="rank">${i+1}</td><td><b>${esc(x.name)}</b></td><td><b>${x.w}</b></td><td>${x.w}</td><td>${x.l}</td><td>${x.gw-x.gl>0?"+":""}${x.gw-x.gl}</td><td>${x.pf-x.pa>0?"+":""}${x.pf-x.pa}</td><td>${Object.values(x.head).reduce((a,b)=>a+b,0)}</td></tr>`).join("");
+ document.getElementById("rankingBody").innerHTML=r.map((x,i)=>`<tr class="${i<2?"top":""}"><td class="rank">${i+1}</td><td><b>${esc(x.name)}</b></td><td><b>${x.w}</b></td><td>${x.gw}</td><td>${x.gl}</td><td>${x.gw-x.gl>0?"+":""}${x.gw-x.gl}</td><td>${x.pf-x.pa>0?"+":""}${x.pf-x.pa}</td><td>${Object.values(x.head).reduce((a,b)=>a+b,0)}</td></tr>`).join("");
  let f1=r[0],f2=r[1];
  document.getElementById("finalPair").textContent=f1&&f2?`${f1.name}  vs  ${f2.name}`:"Chưa đủ đội";
  let a=0,b=0;state.final.contents.forEach(c=>{let w=winner(c,true);if(w===1)a++;if(w===2)b++;});
