@@ -765,7 +765,17 @@
       0
      ]
     ],
-    "status": "pending"
+    "status": "pending",
+    "players": {
+     "a": [
+      "Dương",
+      "Tường"
+     ],
+     "b": [
+      "Phi",
+      "Khoa"
+     ]
+    }
    },
    {
     "type": "mixed",
@@ -788,5 +798,5 @@
    }
   ]
  },
- "publishedAt": "2026-12-20T04:55:30.622Z"
+ "publishedAt": "2026-12-20T04:55:58.243Z"
 }
