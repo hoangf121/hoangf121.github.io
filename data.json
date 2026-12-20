@@ -721,7 +721,7 @@
   "contents": [
    {
     "type": "women",
-    "court": "",
+    "court": "Sân 8",
     "scores": [
      [
       0,
@@ -736,7 +736,17 @@
       0
      ]
     ],
-    "status": "pending"
+    "status": "pending",
+    "players": {
+     "a": [
+      "Ánh",
+      "Trâm"
+     ],
+     "b": [
+      "Mẫn",
+      "Quỳnh"
+     ]
+    }
    },
    {
     "type": "men",
@@ -778,5 +788,5 @@
    }
   ]
  },
- "publishedAt": "2026-12-20T04:18:02.622Z"
+ "publishedAt": "2026-12-20T04:36:01.482Z"
 }
